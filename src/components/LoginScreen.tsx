@@ -499,7 +499,7 @@ const bodyGridCls =
             <div
               className={`flex flex-col justify-center ${
                 showLeftPane && la.layoutMode !== 'stacked'
-  ? 'landscape:col-span-7 md:col-span-7'
+  ? 'col-span-7'
   : ''
               }`}
               style={{
