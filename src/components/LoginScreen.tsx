@@ -221,12 +221,11 @@ export function LoginScreen({
   };
 
 const showLeftPane = la.layoutMode !== 'form-only';
-
 const bodyGridCls =
   la.layoutMode === 'stacked'
     ? 'grid grid-cols-1'
     : showLeftPane
-    ? 'grid grid-cols-2'
+    ? 'grid grid-cols-2 md:grid-cols-12'
     : 'grid grid-cols-1';
 
   const isDefaultCardHeader =
