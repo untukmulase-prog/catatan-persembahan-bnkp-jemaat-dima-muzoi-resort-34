@@ -252,20 +252,30 @@ const bodyGridCls =
         color: la.globalTextColor,
         fontFamily: baseFont,
         fontStyle: globalFontStyle,      <style>{`
-        @media screen and (orientation: portrait) and (max-width: 767px) {
-          .login-landscape-shell {
-            position: fixed !important;
-            top: 0 !important;
-            left: 100vw !important;
-            width: 100vh !important;
-            height: 100vw !important;
-            min-height: 0 !important;
-            transform: rotate(90deg);
-            transform-origin: top left;
-            overflow: auto !important;
-            z-index: 9999;
-          }
-        }
+        <style>{`
+  @media screen and (orientation: portrait) and (max-width: 767px) {
+    html, body, #root {
+      width: 100%;
+      height: 100%;
+      overflow: hidden !important;
+    }
+
+    .login-landscape-shell {
+      position: fixed !important;
+      top: 0 !important;
+      left: 100vw !important;
+      width: 100vh !important;
+      height: 100vw !important;
+      min-height: 0 !important;
+      max-height: 100vw !important;
+      transform: rotate(90deg) !important;
+      transform-origin: top left !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      z-index: 99999 !important;
+    }
+  }
+`}</style>
       `}</style>
       }}
     >
