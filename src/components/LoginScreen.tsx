@@ -251,7 +251,7 @@ const bodyGridCls =
           : `linear-gradient(180deg, ${la.bgColorTop} 0%, ${la.bgColorMid} 52%, ${la.bgColorBottom} 100%)`,
         color: la.globalTextColor,
         fontFamily: baseFont,
-        fontStyle: globalFontStyle,      
+         
                 fontStyle: globalFontStyle,
       }}
     >
