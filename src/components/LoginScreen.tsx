@@ -330,7 +330,7 @@ const bodyGridCls =
             {showLeftPane && (
               <div
                 className={`relative flex flex-col items-center justify-between overflow-hidden text-center text-white ${
-                  la.layoutMode === 'stacked' ? 'border-b' : 'md:col-span-5 md:border-r'
+                  la.layoutMode === 'stacked' ? 'border-b' : 'col-span-5 border-r'
                 }`}
                 style={{
                   background: leftPanelBg,
