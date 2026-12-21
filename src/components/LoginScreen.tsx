@@ -251,9 +251,11 @@ const bodyGridCls =
           : `linear-gradient(180deg, ${la.bgColorTop} 0%, ${la.bgColorMid} 52%, ${la.bgColorBottom} 100%)`,
         color: la.globalTextColor,
         fontFamily: baseFont,
-        fontStyle: globalFontStyle,      <style>{`
-        <style>{`
-       <style>{`
+        fontStyle: globalFontStyle,      
+                fontStyle: globalFontStyle,
+      }}
+    >
+      <style>{`
         @media screen and (orientation: portrait) and (max-width: 767px) {
           .login-landscape-shell:not(.login-preview) {
             position: fixed !important;
