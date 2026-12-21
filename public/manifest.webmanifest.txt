@@ -1,0 +1,22 @@
+{
+  "name": "Catatan Persembahan BNKP Jemaat Dima Muzoi Resort 34",
+  "short_name": "BNKP Dima",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#F0F5FA",
+  "theme_color": "#0C5BC4",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
