@@ -220,7 +220,8 @@ export function LoginScreen({
     fontFamily: baseFont,
   };
 
- const showLeftPane = la.layoutMode !== 'form-only';
+const showLeftPane = la.layoutMode !== 'form-only';
+
 const bodyGridCls =
   la.layoutMode === 'stacked'
     ? 'grid grid-cols-1'
