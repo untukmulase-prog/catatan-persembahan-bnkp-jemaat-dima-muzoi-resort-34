@@ -222,10 +222,12 @@ export function LoginScreen({
 
   const showLeftPane = la.layoutMode !== 'form-only';
   const bodyGridCls =
+      const showLeftPane = la.layoutMode !== 'form-only';
+  const bodyGridCls =
     la.layoutMode === 'stacked'
       ? 'grid grid-cols-1'
       : showLeftPane
-      ? 'grid grid-cols-1 md:grid-cols-12'
+      ? 'grid grid-cols-1 landscape:grid-cols-12 md:grid-cols-12'
       : 'grid grid-cols-1';
 
   const isDefaultCardHeader =
@@ -239,8 +241,7 @@ export function LoginScreen({
     ? 'linear-gradient(160deg, #071E3D 0%, #0B2D5B 52%, #164B8A 100%)'
     : `linear-gradient(160deg, ${la.headerBannerTopColor} 0%, ${la.headerBannerMidColor} 55%, ${la.headerBannerBottomColor} 100%)`;
 
-  const cardWidthPx = Math.max(la.cardMaxWidthPx, showLeftPane && la.layoutMode !== 'stacked' ? 980 : la.cardMaxWidthPx);
-
+  const cardWidthPx = la.cardMaxWidthPx;
   return (
     <div
       className={`relative w-full overflow-x-hidden flex flex-col justify-between ${
@@ -499,7 +500,9 @@ export function LoginScreen({
             {/* Right Side: Clean Email & Password Login Form */}
             <div
               className={`flex flex-col justify-center ${
-                showLeftPane && la.layoutMode !== 'stacked' ? 'md:col-span-7' : ''
+                showLeftPane && la.layoutMode !== 'stacked'
+  ? 'landscape:col-span-7 md:col-span-7'
+  : ''
               }`}
               style={{
                 padding: `${Math.max(24, la.cardPaddingPx)}px`,
