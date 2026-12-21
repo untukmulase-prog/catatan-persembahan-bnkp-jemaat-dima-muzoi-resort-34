@@ -271,25 +271,27 @@ const bodyGridCls =
           }
         }
       `}</style>
-    .login-landscape-shell {
-      position: fixed !important;
-      top: 0 !important;
-      left: 100vw !important;
-      width: 100vh !important;
-      height: 100vw !important;
-      min-height: 0 !important;
-      max-height: 100vw !important;
-      transform: rotate(90deg) !important;
-      transform-origin: top left !important;
-      overflow-x: hidden !important;
-      overflow-y: auto !important;
-      z-index: 99999 !important;
-    }
-  }
-`}</style>
-      `}</style>
+    .        fontStyle: globalFontStyle,
       }}
     >
+      <style>{`
+        @media screen and (orientation: portrait) and (max-width: 767px) {
+          .login-landscape-shell:not(.login-preview) {
+            position: fixed !important;
+            top: 0 !important;
+            left: 100vw !important;
+            width: 100vh !important;
+            height: 100vw !important;
+            min-height: 0 !important;
+            transform: rotate(90deg) !important;
+            transform-origin: top left !important;
+            overflow: auto !important;
+            z-index: 99999 !important;
+          }
+        }
+      `}</style>
+
+      {/* Backdrop: Custom uploaded Login Background Image OR clean Navy/Gold institutional backdrop */}
       {/* Backdrop: Custom uploaded Login Background Image OR clean Navy/Gold institutional backdrop */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         {la.bgImageDataUrl ? (
