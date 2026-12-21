@@ -251,7 +251,7 @@ const bodyGridCls =
       }}
     >
       <style>{`
-      @media screen and (orientation: portrait) and (max-width: 767px) {
+    @media screen and (orientation: portrait) and (max-width: 767px) {
   .login-landscape-shell:not(.login-preview) {
     position: fixed !important;
     top: 0 !important;
