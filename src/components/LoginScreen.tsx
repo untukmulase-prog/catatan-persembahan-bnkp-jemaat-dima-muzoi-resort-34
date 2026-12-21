@@ -251,7 +251,22 @@ const bodyGridCls =
           : `linear-gradient(180deg, ${la.bgColorTop} 0%, ${la.bgColorMid} 52%, ${la.bgColorBottom} 100%)`,
         color: la.globalTextColor,
         fontFamily: baseFont,
-        fontStyle: globalFontStyle,
+        fontStyle: globalFontStyle,      <style>{`
+        @media screen and (orientation: portrait) and (max-width: 767px) {
+          .login-landscape-shell {
+            position: fixed !important;
+            top: 0 !important;
+            left: 100vw !important;
+            width: 100vh !important;
+            height: 100vw !important;
+            min-height: 0 !important;
+            transform: rotate(90deg);
+            transform-origin: top left;
+            overflow: auto !important;
+            z-index: 9999;
+          }
+        }
+      `}</style>
       }}
     >
       {/* Backdrop: Custom uploaded Login Background Image OR clean Navy/Gold institutional backdrop */}
