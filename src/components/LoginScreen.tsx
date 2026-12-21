@@ -246,13 +246,8 @@ const bodyGridCls =
         previewMode ? 'min-h-[540px] rounded-xl overflow-hidden border border-slate-300' : 'min-h-screen'
       }`}
       style={{
-        background: isDefaultGradient
-          ? 'linear-gradient(135deg, #071D3B 0%, #0B2D5B 48%, #164B8A 100%)'
-          : `linear-gradient(180deg, ${la.bgColorTop} 0%, ${la.bgColorMid} 52%, ${la.bgColorBottom} 100%)`,
-        color: la.globalTextColor,
-        fontFamily: baseFont,
-         
-                fontStyle: globalFontStyle,
+      
+        fontStyle: globalFontStyle,
       }}
     >
       <style>{`
@@ -271,25 +266,8 @@ const bodyGridCls =
           }
         }
       `}</style>
-    .        fontStyle: globalFontStyle,
-      }}
-    >
-      <style>{`
-        @media screen and (orientation: portrait) and (max-width: 767px) {
-          .login-landscape-shell:not(.login-preview) {
-            position: fixed !important;
-            top: 0 !important;
-            left: 100vw !important;
-            width: 100vh !important;
-            height: 100vw !important;
-            min-height: 0 !important;
-            transform: rotate(90deg) !important;
-            transform-origin: top left !important;
-            overflow: auto !important;
-            z-index: 99999 !important;
-          }
-        }
-      `}</style>
+
+      {/* Backdrop: Custom uploaded Login Background Image OR clean Navy/Gold institutional backdrop */}
 
       {/* Backdrop: Custom uploaded Login Background Image OR clean Navy/Gold institutional backdrop */}
       {/* Backdrop: Custom uploaded Login Background Image OR clean Navy/Gold institutional backdrop */}
