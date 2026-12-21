@@ -242,7 +242,7 @@ const bodyGridCls =
   const cardWidthPx = la.cardMaxWidthPx;
   return (
     <div
-      className={`relative w-full overflow-x-hidden flex flex-col justify-between ${
+      className={`login-landscape-shell relative w-full overflow-x-hidden flex flex-col justify-between ${
         previewMode ? 'min-h-[540px] rounded-xl overflow-hidden border border-slate-300' : 'min-h-screen'
       }`}
       style={{
