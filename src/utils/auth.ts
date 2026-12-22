@@ -49,14 +49,6 @@ export const DEFAULT_ADMIN_PERMISSIONS: AdminPermissions = {
   canManageReceiptFormat: false,
   canManageOtherSettings: false,
 };
-export const DEFAULT_ADMIN_PERMISSIONS: AdminPermissions = {
-  canInputWeekly: true,
-  canViewRecap: true,
-  canManageReceipts: true,
-  canDeleteRecords: false,
-  canBackupRestore: false,
-  canManageSettings: false,
-};
 
 export interface AuthSession {
   role: UserRole;
