@@ -23,13 +23,19 @@ const ADMIN_SLOT_IDS = ['admin-1', 'admin-2', 'admin-3'] as const;
 type AdminSlotId = (typeof ADMIN_SLOT_IDS)[number];
 type UserRole = 'owner' | 'admin';
 
-interface AdminPermissions {
+export interface AdminPermissions {
   canInputWeekly: boolean;
   canViewRecap: boolean;
   canManageReceipts: boolean;
   canDeleteRecords: boolean;
   canBackupRestore: boolean;
   canManageSettings: boolean;
+
+  canManageWeeklyTableFormat: boolean;
+  canManageLetterheadMedia: boolean;
+  canManageReceiptFormat: boolean;
+  canManageOtherSettings: boolean;
+}
 
   // Empat izin pengaturan khusus Admin
   canManageWeeklyTableFormat: boolean;
