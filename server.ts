@@ -127,18 +127,26 @@ const EMPTY_STORE: StoreShape = {
 };
 
 function sanitizeAdminPermissions(raw: unknown): AdminPermissions {
-  const src = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+  const src = raw && typeof raw === 'object'
+    ? (raw as Record<string, unknown>)
+    : {};
+
   return {
     canInputWeekly: typeof src.canInputWeekly === 'boolean' ? src.canInputWeekly : DEFAULT_ADMIN_PERMISSIONS.canInputWeekly,
     canViewRecap: typeof src.canViewRecap === 'boolean' ? src.canViewRecap : DEFAULT_ADMIN_PERMISSIONS.canViewRecap,
     canManageReceipts: typeof src.canManageReceipts === 'boolean' ? src.canManageReceipts : DEFAULT_ADMIN_PERMISSIONS.canManageReceipts,
     canDeleteRecords: typeof src.canDeleteRecords === 'boolean' ? src.canDeleteRecords : DEFAULT_ADMIN_PERMISSIONS.canDeleteRecords,
     canBackupRestore: typeof src.canBackupRestore === 'boolean' ? src.canBackupRestore : DEFAULT_ADMIN_PERMISSIONS.canBackupRestore,
-    // Security invariant: Admin can NEVER manage main app settings
+
+    // Akses pengaturan utama tetap khusus Pemilik
     canManageSettings: false,
+
+    canManageWeeklyTableFormat: typeof src.canManageWeeklyTableFormat === 'boolean' ? src.canManageWeeklyTableFormat : false,
+    canManageLetterheadMedia: typeof src.canManageLetterheadMedia === 'boolean' ? src.canManageLetterheadMedia : false,
+    canManageReceiptFormat: typeof src.canManageReceiptFormat === 'boolean' ? src.canManageReceiptFormat : false,
+    canManageOtherSettings: typeof src.canManageOtherSettings === 'boolean' ? src.canManageOtherSettings : false,
   };
 }
-
 function hashPassword(password: string): { saltHex: string; hashHex: string } {
   const salt = crypto.randomBytes(16);
   const derived = crypto.scryptSync(password, salt, 64);
