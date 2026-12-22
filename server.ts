@@ -1066,14 +1066,18 @@ app.post('/api/data/seed-initial', requireAuth, requireOwner, (req: AuthedReques
   }
   if (body.settings && typeof body.settings === 'object') {
     store.settings = body.settings as Record<string, unknown>;
-  }
-  if (Array.isArray(body.weeklyRecords)) {
+if (Array.isArray(body.weeklyRecords)) {
     store.weeklyRecords = body.weeklyRecords as Array<Record<string, unknown>>;
   }
   if (Array.isArray(body.receipts)) {
     store.receipts = body.receipts as Array<Record<string, unknown>>;
   }
- 
+
+  store.serverSeeded = true;
+  writeStore(store);
+  res.json({ ok: true, seeded: true });
+});
+
 app.put('/api/settings', requireAuth, (req: AuthedRequest, res) => {
   const body = (req.body ?? {}) as Record<string, unknown>;
   const incoming = body.settings as Record<string, unknown> | undefined;
