@@ -17,8 +17,11 @@ export interface AdminPermissions {
   canManageReceipts: boolean;
   canDeleteRecords: boolean;
   canBackupRestore: boolean;
-  /** Selalu false untuk seluruh Admin (ditegakkan di server). */
   canManageSettings: boolean;
+  canManageWeeklyTableFormat: boolean;
+  canManageLetterheadMedia: boolean;
+  canManageReceiptFormat: boolean;
+  canManageOtherSettings: boolean;
 }
 
 export const OWNER_FULL_PERMISSIONS: AdminPermissions = {
@@ -28,8 +31,24 @@ export const OWNER_FULL_PERMISSIONS: AdminPermissions = {
   canDeleteRecords: true,
   canBackupRestore: true,
   canManageSettings: true,
+  canManageWeeklyTableFormat: true,
+  canManageLetterheadMedia: true,
+  canManageReceiptFormat: true,
+  canManageOtherSettings: true,
 };
 
+export const DEFAULT_ADMIN_PERMISSIONS: AdminPermissions = {
+  canInputWeekly: true,
+  canViewRecap: true,
+  canManageReceipts: true,
+  canDeleteRecords: false,
+  canBackupRestore: false,
+  canManageSettings: false,
+  canManageWeeklyTableFormat: false,
+  canManageLetterheadMedia: false,
+  canManageReceiptFormat: false,
+  canManageOtherSettings: false,
+};
 export const DEFAULT_ADMIN_PERMISSIONS: AdminPermissions = {
   canInputWeekly: true,
   canViewRecap: true,
