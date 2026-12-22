@@ -30,6 +30,12 @@ interface AdminPermissions {
   canDeleteRecords: boolean;
   canBackupRestore: boolean;
   canManageSettings: boolean;
+
+  // Empat izin pengaturan khusus Admin
+  canManageWeeklyTableFormat: boolean;
+  canManageLetterheadMedia: boolean;
+  canManageReceiptFormat: boolean;
+  canManageOtherSettings: boolean;
 }
 
 const OWNER_FULL_PERMISSIONS: AdminPermissions = {
@@ -39,6 +45,11 @@ const OWNER_FULL_PERMISSIONS: AdminPermissions = {
   canDeleteRecords: true,
   canBackupRestore: true,
   canManageSettings: true,
+
+  canManageWeeklyTableFormat: true,
+  canManageLetterheadMedia: true,
+  canManageReceiptFormat: true,
+  canManageOtherSettings: true,
 };
 
 const DEFAULT_ADMIN_PERMISSIONS: AdminPermissions = {
