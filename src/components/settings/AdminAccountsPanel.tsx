@@ -53,9 +53,30 @@ const PERMISSION_LABELS: Array<{
     desc: 'Secara bawaan dinonaktifkan. Hanya aktif jika Pemilik mengizinkan.',
   },
   {
+     {
     key: 'canBackupRestore',
     label: 'Cadangan & Pemulihan Data (Izin Khusus)',
     desc: 'Secara bawaan dinonaktifkan. Hanya aktif jika Pemilik mengizinkan.',
+  },
+  {
+    key: 'canManageWeeklyTableFormat',
+    label: 'Mengubah Format Tabel Persembahan Mingguan A–H',
+    desc: 'Mengatur struktur, nama, urutan, dan subtotal tabel mingguan.',
+  },
+  {
+    key: 'canManageLetterheadMedia',
+    label: 'Mengatur Kop, Logo & Stempel',
+    desc: 'Mengubah identitas kop gereja, logo, dan stempel.',
+  },
+  {
+    key: 'canManageReceiptFormat',
+    label: 'Mengatur Tanda Tangan & Format Bukti Tanda Terima',
+    desc: 'Mengatur pejabat, tanda tangan, dan template bukti tanda terima.',
+  },
+  {
+    key: 'canManageOtherSettings',
+    label: 'Mengatur Pengaturan Lainnya',
+    desc: 'Mengakses bagian pengaturan lainnya yang diizinkan Pemilik.',
   },
 ];
 
