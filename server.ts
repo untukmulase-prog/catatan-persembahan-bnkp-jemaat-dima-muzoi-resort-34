@@ -155,12 +155,7 @@ canManageOtherSettings:
     : DEFAULT_ADMIN_PERMISSIONS.canManageOtherSettings,
 
     // Akses pengaturan utama tetap khusus Pemilik
-    canManageSettings: false,
-
-    canManageWeeklyTableFormat: typeof src.canManageWeeklyTableFormat === 'boolean' ? src.canManageWeeklyTableFormat : false,
-    canManageLetterheadMedia: typeof src.canManageLetterheadMedia === 'boolean' ? src.canManageLetterheadMedia : false,
-    canManageReceiptFormat: typeof src.canManageReceiptFormat === 'boolean' ? src.canManageReceiptFormat : false,
-    canManageOtherSettings: typeof src.canManageOtherSettings === 'boolean' ? src.canManageOtherSettings : false,
+    canManageSettings: false,  
   };
 }
 function hashPassword(password: string): { saltHex: string; hashHex: string } {
@@ -1064,11 +1059,14 @@ app.post('/api/data/seed-initial', requireAuth, requireOwner, (req: AuthedReques
     res.json({ ok: true, seeded: false });
     return;
   }
-  if (body.settings && typeof body.settings === 'object') {
+    if (body.settings && typeof body.settings === 'object') {
     store.settings = body.settings as Record<string, unknown>;
-if (Array.isArray(body.weeklyRecords)) {
+  }
+
+  if (Array.isArray(body.weeklyRecords)) {
     store.weeklyRecords = body.weeklyRecords as Array<Record<string, unknown>>;
   }
+
   if (Array.isArray(body.receipts)) {
     store.receipts = body.receipts as Array<Record<string, unknown>>;
   }
@@ -1077,7 +1075,6 @@ if (Array.isArray(body.weeklyRecords)) {
   writeStore(store);
   res.json({ ok: true, seeded: true });
 });
-
 app.put('/api/settings', requireAuth, (req: AuthedRequest, res) => {
   const body = (req.body ?? {}) as Record<string, unknown>;
   const incoming = body.settings as Record<string, unknown> | undefined;
