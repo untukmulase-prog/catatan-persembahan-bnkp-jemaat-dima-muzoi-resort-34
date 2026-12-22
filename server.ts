@@ -1073,21 +1073,182 @@ app.post('/api/data/seed-initial', requireAuth, requireOwner, (req: AuthedReques
   if (Array.isArray(body.receipts)) {
     store.receipts = body.receipts as Array<Record<string, unknown>>;
   }
+ 
+app.put('/api/settings', requireAuth, (req: AuthedRequest, res) => {
+  const body = (req.body ?? {}) as Record<string, unknown>;
+  const incoming = body.settings as Record<string, unknown> | undefined;
+
+  if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) {
+    res.status(400).json({ ok: false, error: 'Data pengaturan tidak valid.' });
+    return;
+  }
+
+  const s = req.authSession!;
+  const current = (store.settings ?? {}) as Record<string, unknown>;
+
+  if (s.role === 'owner') {
+    store.settings = incoming;
+  } else {
+    const p = s.permissions;
+
+    const canWeekly = p.canManageWeeklyTableFormat;
+    const canLetterhead = p.canManageLetterheadMedia;
+    const canReceipt = p.canManageReceiptFormat;
+    const canOther = p.canManageOtherSettings;
+
+    if (!canWeekly && !canLetterhead && !canReceipt && !canOther) {
+      res.status(403).json({
+        ok: false,
+        error: 'Anda tidak memiliki izin mengubah pengaturan.',
+      });
+      return;
+    }
+
+    const next: Record<string, unknown> = { ...current };
+
+    const asObject = (value: unknown): Record<string, unknown> =>
+      value && typeof value === 'object' && !Array.isArray(value)
+        ? value as Record<string, unknown>
+        : {};
+
+    const mergeAllowed = (
+      oldValue: unknown,
+      newValue: unknown,
+      keys: string[],
+    ): Record<string, unknown> => {
+      const oldObj = asObject(oldValue);
+      const newObj = asObject(newValue);
+      const result = { ...oldObj };
+
+      for (const key of keys) {
+        if (Object.prototype.hasOwnProperty.call(newObj, key)) {
+          result[key] = newObj[key];
+        }
+      }
+
+      return result;
+    };
+
+    // 1. Format tabel mingguan A–H
+    if (canWeekly) {
+      if (Array.isArray(incoming.tableStructure)) {
+        next.tableStructure = incoming.tableStructure;
+      }
+
+      const oldDoc = asObject(next.documentFormat);
+      const newDoc = asObject(incoming.documentFormat);
+
+      next.documentFormat = {
+        ...oldDoc,
+        ...(newDoc.weekly !== undefined
+          ? { weekly: newDoc.weekly }
+          : {}),
+        ...(newDoc.weeklyPeriodOverrides !== undefined
+          ? { weeklyPeriodOverrides: newDoc.weeklyPeriodOverrides }
+          : {}),
+      };
+    }
+
+    // 2. Kop, logo, dan stempel gereja
+    if (canLetterhead) {
+      next.identity = mergeAllowed(
+        next.identity,
+        incoming.identity,
+        [
+          'synodName',
+          'churchName',
+          'resortName',
+          'districtLine',
+          'address',
+          'phone',
+          'email',
+          'motto',
+          'showLetterheadInPrint',
+        ],
+      );
+
+      next.media = mergeAllowed(
+        next.media,
+        incoming.media,
+        [
+          'logoDataUrl',
+          'logoSizePx',
+          'logoPosition',
+          'showLogoInKop',
+          'stampDataUrl',
+          'stampSizePx',
+          'stampPosition',
+        ],
+      );
+    }
+
+    // 3. Tanda tangan dan bukti tanda terima
+    if (canReceipt) {
+      if (Array.isArray(incoming.officials)) {
+        next.officials = incoming.officials;
+      }
+
+      if (typeof incoming.showSignaturesInPrint === 'boolean') {
+        next.showSignaturesInPrint = incoming.showSignaturesInPrint;
+      }
+
+      if (typeof incoming.showStampInPrint === 'boolean') {
+        next.showStampInPrint = incoming.showStampInPrint;
+      }
+
+      if (incoming.receiptTemplate !== undefined) {
+        next.receiptTemplate = incoming.receiptTemplate;
+      }
+
+      const oldDoc = asObject(next.documentFormat);
+      const newDoc = asObject(incoming.documentFormat);
+
+      next.documentFormat = {
+        ...oldDoc,
+        ...(newDoc.receipt !== undefined
+          ? { receipt: newDoc.receipt }
+          : {}),
+      };
+    }
+
+    // 4. Pengaturan operasional lainnya
+    if (canOther) {
+      for (const key of [
+        'sectors',
+        'serviceTypes',
+        'currency',
+        'numbering',
+        'print',
+        'excel',
+      ]) {
+        if (Object.prototype.hasOwnProperty.call(incoming, key)) {
+          next[key] = incoming[key];
+        }
+      }
+    }
+
+    store.settings = next;
+  }
+
   store.serverSeeded = true;
   writeStore(store);
 
-  const s = req.authSession!;
+  const note =
+    typeof body.auditNote === 'string' && body.auditNote.trim()
+      ? body.auditNote.trim()
+      : 'Memperbarui pengaturan sesuai hak akses.';
+
   addAuditLog({
     actorId: s.accountId,
     actorRole: s.role,
     actorName: s.name,
     actorEmail: s.email,
-    action: 'INISIALISASI_DATA',
-    target: 'Server',
-    detail: `Data awal (${store.weeklyRecords.length} catatan mingguan, ${store.receipts.length} bukti) disimpan ke server.`,
+    action: 'UBAH_PENGATURAN',
+    target: 'Pengaturan Aplikasi',
+    detail: note,
   });
 
-  res.json({ ok: true, seeded: true });
+  res.json({ ok: true });
 });
 
 // Weekly records — Operational save (Owner OR Admin with canInputWeekly)
