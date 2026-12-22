@@ -440,17 +440,16 @@ export function AdminAccountsPanel({ isOwner, onNotify }: AdminAccountsPanelProp
               ))}
             </div>
 
-            <div className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-[11px] text-amber-900">
-              <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5 text-amber-700" />
-              <p>
-                <strong>Dikunci Permanen untuk Seluruh Admin:</strong> Pengaturan utama aplikasi,
-                desain/warna, format tabel A–H, ukuran kertas/huruf, kop/logo/stempel, tanda
-                tangan, identitas Pemilik, dan pengelolaan akun Admin hanya dapat diakses oleh
-                Pemilik Aplikasi.
-              </p>
-            </div>
-          </div>
-
+      <div className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-[11px] text-amber-900">
+  <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5 text-amber-700" />
+  <p>
+    <strong>Khusus Pemilik Aplikasi:</strong> Identitas dan foto Pemilik,
+    desain halaman login, keamanan/PIN, serta pengelolaan akun dan hak akses Admin.
+    Pengaturan format tabel A–H, kop/logo/stempel, bukti tanda terima, dan
+    pengaturan operasional lainnya dapat diberikan kepada Admin melalui izin
+    khusus yang dicentang oleh Pemilik.
+  </p>
+</div>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label className="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
               <input
