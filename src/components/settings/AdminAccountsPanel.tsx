@@ -53,7 +53,6 @@ const PERMISSION_LABELS: Array<{
     desc: 'Secara bawaan dinonaktifkan. Hanya aktif jika Pemilik mengizinkan.',
   },
   {
-     {
     key: 'canBackupRestore',
     label: 'Cadangan & Pemulihan Data (Izin Khusus)',
     desc: 'Secara bawaan dinonaktifkan. Hanya aktif jika Pemilik mengizinkan.',
@@ -79,7 +78,6 @@ const PERMISSION_LABELS: Array<{
     desc: 'Mengakses bagian pengaturan lainnya yang diizinkan Pemilik.',
   },
 ];
-
 export function AdminAccountsPanel({ isOwner, onNotify }: AdminAccountsPanelProps) {
   const [accounts, setAccounts] = useState<AdminAccountSummary[]>([]);
   const [auditLogs, setAuditLogs] = useState<AuditLogEntry[]>([]);
