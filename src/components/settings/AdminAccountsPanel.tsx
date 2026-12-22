@@ -450,6 +450,7 @@ export function AdminAccountsPanel({ isOwner, onNotify }: AdminAccountsPanelProp
     khusus yang dicentang oleh Pemilik.
   </p>
 </div>
+</div>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label className="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
               <input
