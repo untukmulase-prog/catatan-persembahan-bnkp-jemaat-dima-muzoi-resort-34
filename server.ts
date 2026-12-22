@@ -59,17 +59,12 @@ const DEFAULT_ADMIN_PERMISSIONS: AdminPermissions = {
   canDeleteRecords: false,
   canBackupRestore: false,
   canManageSettings: false,
+
+  canManageWeeklyTableFormat: false,
+  canManageLetterheadMedia: false,
+  canManageReceiptFormat: false,
+  canManageOtherSettings: false,
 };
-
-interface StoredOwnerAccount {
-  email: string;
-  ownerName: string;
-  saltHex: string;
-  hashHex: string;
-  createdAt: string;
-  updatedAt: string;
-}
-
 interface StoredAdminAccount {
   id: AdminSlotId;
   name: string;
