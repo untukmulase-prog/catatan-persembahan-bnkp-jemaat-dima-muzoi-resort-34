@@ -102,7 +102,11 @@ interface ServerSessionRecord {
   createdAt: number;
   expiresAt: number;
 }
-
+interface StoredOwnerAccount {
+  email: string;
+  passwordHash: string;
+  name: string;
+}
 interface StoreShape {
   owner: StoredOwnerAccount | null;
   admins: StoredAdminAccount[];
