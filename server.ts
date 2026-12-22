@@ -30,20 +30,11 @@ export interface AdminPermissions {
   canDeleteRecords: boolean;
   canBackupRestore: boolean;
   canManageSettings: boolean;
-
   canManageWeeklyTableFormat: boolean;
   canManageLetterheadMedia: boolean;
   canManageReceiptFormat: boolean;
   canManageOtherSettings: boolean;
 }
-
-  // Empat izin pengaturan khusus Admin
-  canManageWeeklyTableFormat: boolean;
-  canManageLetterheadMedia: boolean;
-  canManageReceiptFormat: boolean;
-  canManageOtherSettings: boolean;
-}
-
 const OWNER_FULL_PERMISSIONS: AdminPermissions = {
   canInputWeekly: true,
   canViewRecap: true,
