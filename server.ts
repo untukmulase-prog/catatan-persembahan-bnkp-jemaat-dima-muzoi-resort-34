@@ -143,6 +143,25 @@ function sanitizeAdminPermissions(raw: unknown): AdminPermissions {
     canManageReceipts: typeof src.canManageReceipts === 'boolean' ? src.canManageReceipts : DEFAULT_ADMIN_PERMISSIONS.canManageReceipts,
     canDeleteRecords: typeof src.canDeleteRecords === 'boolean' ? src.canDeleteRecords : DEFAULT_ADMIN_PERMISSIONS.canDeleteRecords,
     canBackupRestore: typeof src.canBackupRestore === 'boolean' ? src.canBackupRestore : DEFAULT_ADMIN_PERMISSIONS.canBackupRestore,
+    canManageWeeklyTableFormat:
+  typeof src.canManageWeeklyTableFormat === 'boolean'
+    ? src.canManageWeeklyTableFormat
+    : DEFAULT_ADMIN_PERMISSIONS.canManageWeeklyTableFormat,
+
+canManageLetterheadMedia:
+  typeof src.canManageLetterheadMedia === 'boolean'
+    ? src.canManageLetterheadMedia
+    : DEFAULT_ADMIN_PERMISSIONS.canManageLetterheadMedia,
+
+canManageReceiptFormat:
+  typeof src.canManageReceiptFormat === 'boolean'
+    ? src.canManageReceiptFormat
+    : DEFAULT_ADMIN_PERMISSIONS.canManageReceiptFormat,
+
+canManageOtherSettings:
+  typeof src.canManageOtherSettings === 'boolean'
+    ? src.canManageOtherSettings
+    : DEFAULT_ADMIN_PERMISSIONS.canManageOtherSettings,
 
     // Akses pengaturan utama tetap khusus Pemilik
     canManageSettings: false,
